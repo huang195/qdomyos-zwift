@@ -2759,7 +2759,8 @@ jobs:
       - name: Checkout FitPro branch code
         uses: actions/checkout@v3
         with:
-          ref: claude/fervent-newton-a25bb2
+          # Local fork testing: build the dispatched commit (USB fix + no-trial).
+          ref: ${{ github.sha }}
           token: ${{ secrets.GITHUB_TOKEN }}
           submodules: 'false'  # Prima disattiva il checkout automatico dei submodule
 
@@ -2821,7 +2822,8 @@ jobs:
           echo "#define INTERVALSICU_CLIENT_ID ${{ secrets.intervalsicu_client_id }}" >> secret.h
           echo "#define INTERVALSICU_CLIENT_SECRET ${{ secrets.intervalsicu_client_secret }}" >> secret.h
           echo "${{ secrets.cesiumkey }}" >> inner_templates/googlemaps/cesium-key.js
-          echo "#define LICENSE" >> secret.h
+          # LOCAL TESTING ONLY: omit LICENSE so Android FitPro has no 10-minute trial.
+          # echo "#define LICENSE" >> secret.h
           # Keep the QML and C++ defaults identical for this artifact variant.
           SETTING_KEY='${{ matrix.variant.setting_key }}' \
           SETTING_VALUE='${{ matrix.variant.setting_value }}' \
